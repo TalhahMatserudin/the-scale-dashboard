@@ -1,0 +1,643 @@
+
+/* =========================================================
+   THE SCALE — MODERN FARM DASHBOARD
+   ========================================================= */
+
+:root {
+    --bg: #0b1110;
+    --sidebar: #101816;
+    --panel: #151f1b;
+    --panel-light: #1b2922;
+
+    --green: #a3e635;
+    --green-soft: rgba(163, 230, 53, 0.12);
+    --green-border: rgba(163, 230, 53, 0.25);
+
+    --blue: #60a5fa;
+    --purple: #c084fc;
+    --yellow: #facc15;
+    --red: #f87171;
+
+    --text: #f0f5f1;
+    --muted: #8e9c94;
+    --border: rgba(255, 255, 255, 0.07);
+
+    --radius: 18px;
+}
+
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+/* MAIN DASHBOARD */
+.dashboard {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 250px;
+    min-width: 250px;
+    background: var(--sidebar);
+    border-right: 1px solid var(--border);
+    padding: 28px 18px;
+    display: flex;
+    flex-direction: column;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 5px 10px 30px;
+}
+
+.brand-icon {
+    width: 44px;
+    height: 44px;
+    background: var(--green-soft);
+    border: 1px solid var(--green-border);
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    font-size: 23px;
+}
+
+.brand h1 {
+    font-size: 19px;
+    letter-spacing: 1px;
+}
+
+.brand p {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+.navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 15px;
+    border-radius: 12px;
+    color: var(--muted);
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.nav-item:hover {
+    background: var(--panel-light);
+    color: var(--text);
+}
+
+.nav-item.active {
+    background: var(--green-soft);
+    color: var(--green);
+    border: 1px solid var(--green-border);
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 15px 10px 5px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.online-indicator {
+    width: 8px;
+    height: 8px;
+    background: var(--green);
+    border-radius: 50%;
+    box-shadow: 0 0 10px rgba(163, 230, 53, 0.5);
+}
+
+/* MAIN CONTENT */
+.main-content {
+    flex: 1;
+    padding: 30px;
+    min-width: 0;
+}
+
+/* TOP BAR */
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 28px;
+}
+
+.topbar h2 {
+    font-size: 25px;
+    margin-bottom: 7px;
+}
+
+.topbar p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.status-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--green-soft);
+    border: 1px solid var(--green-border);
+    color: var(--green);
+    padding: 9px 14px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+/* PLOT SELECTOR */
+.plot-selector {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 24px;
+    overflow-x: auto;
+}
+
+.plot-button {
+    min-width: 170px;
+    padding: 14px 18px;
+    background: var(--panel);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    text-align: left;
+    font-size: 14px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.plot-button small {
+    display: block;
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: normal;
+}
+
+.plot-button:hover {
+    background: var(--panel-light);
+}
+
+.plot-button.active {
+    background: var(--green-soft);
+    border-color: var(--green-border);
+    color: var(--green);
+}
+
+/* DASHBOARD GRID */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+/* CARDS */
+.card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+    transition: transform 0.2s, border 0.2s;
+    min-width: 0;
+}
+
+.card:hover {
+    border-color: rgba(163, 230, 53, 0.18);
+    transform: translateY(-2px);
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.card-label {
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+}
+
+.card-icon {
+    font-size: 18px;
+}
+
+.muted {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* WEIGHT CARD */
+.weight-card {
+    grid-column: span 2;
+}
+
+.weight-number {
+    font-size: clamp(40px, 5vw, 58px);
+    font-weight: bold;
+    letter-spacing: -2px;
+    margin: 10px 0 5px;
+}
+
+.weight-number span {
+    color: var(--muted);
+    font-size: 20px;
+    letter-spacing: 0;
+}
+
+.weight-details {
+    display: flex;
+    gap: 35px;
+    margin: 24px 0;
+}
+
+.weight-details div {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.weight-details span {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.weight-details strong {
+    font-size: 15px;
+}
+
+.progress-label {
+    display: flex;
+    justify-content: space-between;
+    color: var(--muted);
+    font-size: 11px;
+    margin-bottom: 10px;
+}
+
+.progress-label strong {
+    color: var(--green);
+}
+
+.progress-bar {
+    height: 8px;
+    background: #29352e;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    width: 75%;
+    height: 100%;
+    background: linear-gradient(90deg, #65a30d, var(--green));
+    border-radius: 20px;
+}
+
+.bottom-label {
+    margin-top: 10px;
+}
+
+/* MODE CARD */
+.mode-card {
+    grid-column: span 1;
+}
+
+.mode-value {
+    color: var(--yellow);
+    font-size: 27px;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+.irrigation-steps {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 30px;
+}
+
+.step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.step-circle {
+    width: 31px;
+    height: 31px;
+    border: 1px solid #35443b;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 11px;
+}
+
+.step.completed {
+    color: var(--green);
+}
+
+.step.completed .step-circle {
+    background: var(--green-soft);
+    border-color: var(--green-border);
+}
+
+/* NEXT ACTION */
+.action-card {
+    grid-column: span 1;
+}
+
+.action-card h3 {
+    font-size: 16px;
+    margin-bottom: 15px;
+}
+
+.next-action-box {
+    background: var(--green-soft);
+    border: 1px solid var(--green-border);
+    border-radius: 12px;
+    padding: 16px;
+    margin: 15px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.next-action-box span {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.next-action-box strong {
+    color: var(--green);
+    font-size: 28px;
+}
+
+/* SENSOR CARDS */
+.sensor-card {
+    min-height: 155px;
+}
+
+.sensor-value {
+    font-size: 31px;
+    font-weight: bold;
+    margin-top: 22px;
+    margin-bottom: 5px;
+    overflow-wrap: anywhere;
+}
+
+.sensor-value.blue {
+    color: var(--blue);
+}
+
+.sensor-value.purple {
+    color: var(--purple);
+}
+
+.sensor-value.green {
+    color: var(--green);
+}
+
+.sensor-value.yellow {
+    color: var(--yellow);
+}
+
+.sensor-unit {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.sensor-footer {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 15px;
+}
+
+/* DAILY SUMMARY */
+.summary-card {
+    grid-column: span 2;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+}
+
+.summary-row:last-child {
+    border-bottom: none;
+}
+
+.summary-row strong {
+    color: var(--green);
+}
+
+/* CONTROL CARD */
+.controls-card {
+    grid-column: span 1;
+}
+
+.control-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.control-button {
+    padding: 13px;
+    border-radius: 11px;
+    border: 1px solid var(--border);
+    background: var(--panel-light);
+    color: var(--text);
+    font-size: 12px;
+    text-align: left;
+    transition: 0.2s;
+}
+
+.control-button:hover {
+    background: #26352c;
+}
+
+.control-button.irrigation {
+    border-color: rgba(96, 165, 250, 0.25);
+}
+
+.control-button.flush {
+    border-color: rgba(192, 132, 252, 0.25);
+}
+
+.control-button.empty {
+    border-color: rgba(250, 204, 21, 0.25);
+}
+
+.control-button.lock {
+    border-color: rgba(248, 113, 113, 0.25);
+}
+
+/* EVENT LOG */
+.event-card {
+    grid-column: span 1;
+}
+
+.event-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.event-row:last-child {
+    border-bottom: none;
+}
+
+.event-row div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.event-row strong {
+    font-size: 12px;
+}
+
+.event-row small {
+    font-size: 10px;
+    color: var(--muted);
+}
+
+.event-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-top: 5px;
+    flex-shrink: 0;
+}
+
+.green-dot {
+    background: var(--green);
+}
+
+.blue-dot {
+    background: var(--blue);
+}
+
+/* DEMO NOTICE */
+.demo-notice {
+    grid-column: 1 / -1;
+    background: rgba(250, 204, 21, 0.06);
+    border: 1px solid rgba(250, 204, 21, 0.2);
+    border-radius: 12px;
+    padding: 14px;
+    color: #d6b95e;
+    font-size: 11px;
+    text-align: center;
+}
+
+/* RESPONSIVE — TABLET */
+@media (max-width: 1200px) {
+    .dashboard-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .weight-card,
+    .summary-card {
+        grid-column: span 2;
+    }
+
+    .mode-card,
+    .action-card,
+    .controls-card,
+    .event-card {
+        grid-column: span 1;
+    }
+}
+
+/* RESPONSIVE — MOBILE */
+@media (max-width: 768px) {
+    .dashboard {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-width: 0;
+        padding: 15px;
+    }
+
+    .brand {
+        padding-bottom: 15px;
+    }
+
+    .navigation {
+        flex-direction: row;
+        overflow-x: auto;
+        padding-bottom: 8px;
+    }
+
+    .nav-item {
+        white-space: nowrap;
+        padding: 10px 13px;
+    }
+
+    .sidebar-footer {
+        margin-top: 10px;
+    }
+
+    .main-content {
+        padding: 18px;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .weight-card,
+    .mode-card,
+    .action-card,
+    .sensor-card,
+    .summary-card,
+    .controls-card,
+    .event-card {
+        grid-column: span 1;
+    }
+
+    .weight-number {
+        font-size: 43px;
+    }
+
+    .plot-button {
+        min-width: 145px;
+    }
+}

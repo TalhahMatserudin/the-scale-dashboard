@@ -1,0 +1,347 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE SCALE | Smart Fertigation System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">🌱</div>
+            <div>
+                <h1>THE SCALE</h1>
+                <p>SMART FERTIGATION</p>
+            </div>
+        </div>
+
+        <nav class="navigation">
+            <a class="nav-item active" href="#">⌂ Dashboard</a>
+            <a class="nav-item" href="#">▦ Plot Overview</a>
+            <a class="nav-item" href="#">💧 Irrigation</a>
+            <a class="nav-item" href="#">🧪 Leachate / EC</a>
+            <a class="nav-item" href="#">🌡 Environment</a>
+            <a class="nav-item" href="#">⌁ History & Chart</a>
+            <a class="nav-item" href="#">▤ Event Log</a>
+            <a class="nav-item" href="#">⚙ Settings</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="online-indicator"></div>
+            <span>System Online</span>
+        </div>
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOP HEADER -->
+        <header class="topbar">
+            <div>
+                <h2>Dashboard</h2>
+                <p>Smart farm monitoring & control</p>
+            </div>
+
+            <div class="topbar-status">
+                <div class="status-pill">
+                    <span class="online-indicator"></span>
+                    ONLINE
+                </div>
+            </div>
+        </header>
+
+
+        <!-- PLOT SELECTOR -->
+        <section class="plot-selector">
+
+            <button class="plot-button active">
+                🌱 Plot A
+                <small>1,152 plants</small>
+            </button>
+
+            <button class="plot-button">
+                🌱 Plot B
+                <small>2,345 plants</small>
+            </button>
+
+            <button class="plot-button">
+                🌱 Plot C
+                <small>2,345 plants</small>
+            </button>
+
+        </section>
+
+
+        <!-- MAIN METRICS -->
+        <section class="dashboard-grid">
+
+            <!-- WEIGHT CARD -->
+            <article class="card weight-card">
+                <div class="card-header">
+                    <span class="card-label">CURRENT WEIGHT</span>
+                    <span class="card-icon">⚖️</span>
+                </div>
+
+                <div class="weight-number">
+                    4,228 <span>g</span>
+                </div>
+
+                <p class="muted">Polybag weight</p>
+
+                <div class="weight-details">
+                    <div>
+                        <span>Full Capacity</span>
+                        <strong>4,570 g</strong>
+                    </div>
+
+                    <div>
+                        <span>Dry Media</span>
+                        <strong>3,770 g</strong>
+                    </div>
+                </div>
+
+                <div class="progress-label">
+                    <span>Dryback</span>
+                    <strong>342 g · 7.5%</strong>
+                </div>
+
+                <div class="progress-bar">
+                    <div class="progress-fill"></div>
+                </div>
+
+                <div class="progress-label bottom-label">
+                    <span>Current</span>
+                    <span>Target: 342 g</span>
+                </div>
+            </article>
+
+
+            <!-- MODE CARD -->
+            <article class="card mode-card">
+                <div class="card-header">
+                    <span class="card-label">SYSTEM MODE</span>
+                    <span class="card-icon">⚙️</span>
+                </div>
+
+                <div class="mode-value">DRYBACK</div>
+
+                <p class="muted">Waiting for target to start irrigation</p>
+
+                <div class="irrigation-steps">
+                    <div class="step completed">
+                        <div class="step-circle">✓</div>
+                        <span>P1</span>
+                    </div>
+
+                    <div class="step completed">
+                        <div class="step-circle">✓</div>
+                        <span>P2</span>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-circle">3</div>
+                        <span>P3</span>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-circle">4</div>
+                        <span>P4</span>
+                    </div>
+                </div>
+            </article>
+
+
+            <!-- NEXT ACTION CARD -->
+            <article class="card action-card">
+                <div class="card-header">
+                    <span class="card-label">NEXT ACTION</span>
+                    <span class="card-icon">⏱</span>
+                </div>
+
+                <h3>Waiting for irrigation</h3>
+
+                <div class="next-action-box">
+                    <span>Repulse Remaining</span>
+                    <strong>0 g</strong>
+                </div>
+
+                <p class="muted">Dryback target reached</p>
+            </article>
+
+
+            <!-- SENSOR CARDS -->
+            <article class="card sensor-card">
+                <span class="card-label">EC IN</span>
+                <div class="sensor-value blue">3.50</div>
+                <span class="sensor-unit">mS/cm</span>
+                <p class="sensor-footer">Target EC</p>
+            </article>
+
+            <article class="card sensor-card">
+                <span class="card-label">PH IN</span>
+                <div class="sensor-value purple">6.20</div>
+                <span class="sensor-unit">pH</span>
+                <p class="sensor-footer">Input solution</p>
+            </article>
+
+            <article class="card sensor-card">
+                <span class="card-label">EC OUT</span>
+                <div class="sensor-value blue">3.18</div>
+                <span class="sensor-unit">mS/cm</span>
+                <p class="sensor-footer">Leachate</p>
+            </article>
+
+            <article class="card sensor-card">
+                <span class="card-label">PH OUT</span>
+                <div class="sensor-value purple">6.42</div>
+                <span class="sensor-unit">pH</span>
+                <p class="sensor-footer">Leachate</p>
+            </article>
+
+            <article class="card sensor-card">
+                <span class="card-label">TEMPERATURE</span>
+                <div class="sensor-value green">28.6</div>
+                <span class="sensor-unit">°C</span>
+                <p class="sensor-footer">Environment</p>
+            </article>
+
+            <article class="card sensor-card">
+                <span class="card-label">HUMIDITY</span>
+                <div class="sensor-value green">72</div>
+                <span class="sensor-unit">%</span>
+                <p class="sensor-footer">Relative humidity</p>
+            </article>
+
+            <article class="card sensor-card">
+                <span class="card-label">VPD</span>
+                <div class="sensor-value green">0.86</div>
+                <span class="sensor-unit">kPa</span>
+                <p class="sensor-footer">Vapor pressure deficit</p>
+            </article>
+
+            <article class="card sensor-card">
+                <span class="card-label">LIGHT</span>
+                <div class="sensor-value yellow">28,400</div>
+                <span class="sensor-unit">Lux</span>
+                <p class="sensor-footer">BH1750</p>
+            </article>
+
+
+            <!-- DAILY SUMMARY -->
+            <article class="card summary-card">
+                <div class="card-header">
+                    <span class="card-label">TODAY'S SUMMARY</span>
+                    <span class="card-icon">📊</span>
+                </div>
+
+                <div class="summary-row">
+                    <span>💧 Irrigation pulses</span>
+                    <strong>2 / 4</strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>💧 Applied volume</span>
+                    <strong>456 ml</strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>🧪 Leachate volume</span>
+                    <strong>140 ml</strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>🌱 Total uptake</span>
+                    <strong>374 ml</strong>
+                </div>
+            </article>
+
+
+            <!-- SYSTEM CONTROLS -->
+            <article class="card controls-card">
+                <div class="card-header">
+                    <span class="card-label">SYSTEM CONTROL</span>
+                    <span class="card-icon">🎛️</span>
+                </div>
+
+                <div class="control-buttons">
+                    <button class="control-button irrigation">
+                        💧 Manual Irrigation
+                    </button>
+
+                    <button class="control-button flush">
+                        🧪 Flush
+                    </button>
+
+                    <button class="control-button empty">
+                        🗑 Empty Leachate
+                    </button>
+
+                    <button class="control-button lock">
+                        🔒 Lock System
+                    </button>
+                </div>
+            </article>
+
+
+            <!-- EVENT LOG -->
+            <article class="card event-card">
+                <div class="card-header">
+                    <span class="card-label">LATEST EVENTS</span>
+                    <span class="card-icon">📋</span>
+                </div>
+
+                <div class="event-row">
+                    <span class="event-dot green-dot"></span>
+                    <div>
+                        <strong>Leachate detected</strong>
+                        <small>11:20 AM · P2 completed</small>
+                    </div>
+                </div>
+
+                <div class="event-row">
+                    <span class="event-dot blue-dot"></span>
+                    <div>
+                        <strong>Repulse completed</strong>
+                        <small>11:14 AM · +80 g</small>
+                    </div>
+                </div>
+
+                <div class="event-row">
+                    <span class="event-dot blue-dot"></span>
+                    <div>
+                        <strong>Irrigation started</strong>
+                        <small>11:08 AM · P2</small>
+                    </div>
+                </div>
+
+                <div class="event-row">
+                    <span class="event-dot green-dot"></span>
+                    <div>
+                        <strong>P1 completed</strong>
+                        <small>09:02 AM · Leachate detected</small>
+                    </div>
+                </div>
+            </article>
+
+
+            <!-- DEMO NOTICE -->
+            <div class="demo-notice">
+                DEMO DATA — Dashboard values are placeholders and are not connected to your ESP32 yet.
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>
